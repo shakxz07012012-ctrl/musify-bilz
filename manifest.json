@@ -1,0 +1,62 @@
+{
+  "name": "Musify - Web Music Player",
+  "short_name": "Musify",
+  "description": "Web Music Player with offline PWA support",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "prefer_related_applications": false,
+  "categories": ["music", "entertainment"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'%3E%3Crect fill='%23050507' width='540' height='720'/%3E%3Ctext x='270' y='360' font-size='48' fill='%2300FF9F' text-anchor='middle' dominant-baseline='middle' font-family='Poppins, sans-serif' font-weight='bold'%3EMusify%3C/text%3E%3C/svg%3E",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Crect fill='%23050507' width='1280' height='720'/%3E%3Ctext x='640' y='360' font-size='64' fill='%2300FF9F' text-anchor='middle' dominant-baseline='middle' font-family='Poppins, sans-serif' font-weight='bold'%3EMusify Player%3C/text%3E%3C/svg%3E",
+      "sizes": "1280x720",
+      "type": "image/svg+xml",
+      "form_factor": "wide"
+    }
+  ],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%23050507' width='192' height='192' rx='45'/%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300FF9F;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23008AFF;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='96' cy='96' r='50' fill='url(%23grad)' opacity='0.3'/%3E%3Ctext x='96' y='104' font-size='72' fill='%2300FF9F' text-anchor='middle' font-family='Poppins, sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%23050507' width='192' height='192' rx='45'/%3E%3Cdefs%3E%3ClinearGradient id='grad2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300FF9F;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23008AFF;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='45' fill='url(%23grad2)' opacity='0.1'/%3E%3Ctext x='96' y='104' font-size='72' fill='%2300FF9F' text-anchor='middle' font-family='Poppins, sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect fill='%23050507' width='512' height='512' rx='110'/%3E%3Cdefs%3E%3ClinearGradient id='grad3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300FF9F;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23008AFF;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='256' cy='256' r='140' fill='url(%23grad3)' opacity='0.2'/%3E%3Ctext x='256' y='280' font-size='200' fill='%2300FF9F' text-anchor='middle' font-family='Poppins, sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play",
+      "short_name": "Play",
+      "description": "Play music",
+      "url": "/?mode=play",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect fill='%2300FF9F' width='96' height='96' rx='20'/%3E%3Cpolygon points='30,15 30,81 75,48' fill='%23050507'/%3E%3C/svg%3E",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

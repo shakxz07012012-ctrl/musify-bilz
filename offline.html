@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <title>Musify - Offline Mode</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #050507 0%, #0a0a0d 50%, #050507 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #E0E0E0;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 2rem;
+      background: linear-gradient(135deg, #00FF9F 0%, #008AFF 100%);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      opacity: 0.9;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: 1.875rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00FF9F, #008AFF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .status {
+      font-size: 0.875rem;
+      color: #999;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .status strong {
+      color: #00FF9F;
+    }
+
+    .info {
+      background: rgba(0, 255, 159, 0.05);
+      border: 1px solid rgba(0, 255, 159, 0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: left;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .info h3 {
+      color: #00FF9F;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .info p {
+      color: #CCC;
+      margin: 0.5rem 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      flex: 1;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      -webkit-app-region: no-drag;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00FF9F, #008AFF);
+      color: #050507;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 255, 159, 0.2);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #E0E0E0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .footer {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.9;
+      }
+      50% {
+        opacity: 0.7;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .icon {
+        width: 100px;
+        height: 100px;
+        font-size: 2.5rem;
+      }
+
+      button {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🎵</div>
+    
+    <h1>Mode Offline</h1>
+    
+    <p class="status">
+      Anda sedang offline. <strong>Musify</strong> siap untuk memutar musik dari penyimpanan lokal.
+    </p>
+
+    <div class="info">
+      <h3>💾 Data Tersimpan</h3>
+      <p>Musik dan playlist yang sudah di-download akan terus tersedia saat offline.</p>
+      
+      <h3 style="margin-top: 1rem;">📡 Saat Tersambung</h3>
+      <p>Fitur sync dan download akan aktif kembali ketika koneksi internet tersedia.</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="location.reload()">Muat Ulang</button>
+      <button class="btn-secondary" onclick="checkConnection()">Cek Koneksi</button>
+    </div>
+
+    <div class="footer">
+      <p>Musify v1.0 | Progressive Web App</p>
+    </div>
+  </div>
+
+  <script>
+    function checkConnection() {
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+
+      fetch('/manifest.json', { method: 'HEAD', cache: 'no-store' })
+        .then(() => {
+          btn.textContent = 'Terhubung!';
+          setTimeout(() => location.reload(), 1000);
+        })
+        .catch(() => {
+          btn.textContent = 'Masih Offline';
+          btn.disabled = false;
+          setTimeout(() => checkConnection(), 3000);
+        });
+    }
+
+    // Auto-check connection every 5 seconds
+    setInterval(() => {
+      fetch('/manifest.json', { method: 'HEAD', cache: 'no-store' })
+        .then(() => {
+          console.log('[Offline] Connection restored');
+          location.reload();
+        })
+        .catch(() => {
+          // Still offline
+        });
+    }, 5000);
+  </script>
+</body>
+</html>
